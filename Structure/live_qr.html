@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Live QR Scanner - AI FraudShield</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:40px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+#reader{
+width:350px;
+margin:auto;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Live QR Fraud Scanner</h1>
+
+<div id="reader"></div>
+
+<div id="result"></div>
+
+<button onclick="window.location.href='/'">
+Back to Home
+</button>
+
+<script>
+
+function onScanSuccess(decodedText){
+
+// show detected QR link
+document.getElementById("result").innerHTML =
+"QR Detected:<br>" + decodedText
+
+// send URL to Flask backend
+let form = document.createElement("form")
+form.method = "POST"
+form.action = "/scan_url"
+
+let input = document.createElement("input")
+input.type = "hidden"
+input.name = "url"
+input.value = decodedText
+
+form.appendChild(input)
+document.body.appendChild(form)
+
+form.submit()
+
+}
+
+let scanner = new Html5QrcodeScanner(
+"reader",
+{ fps: 10, qrbox: 250 }
+)
+
+scanner.render(onScanSuccess)
+
+</script>
+
+</body>
+</html>

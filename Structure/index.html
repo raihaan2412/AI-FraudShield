@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI FraudShield</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</head>
+
+<body>
+<div id="particles-js"></div>
+<div class="container">
+
+<h1 class="title">AI FraudShield</h1>
+<p class="tag">Next-Generation Fake Website & QR Fraud Detector</p>
+
+<div class="cards">
+
+<div class="box">
+
+<h2>Scan Website URL</h2>
+
+<form method="POST" action="/scan_url">
+<input type="text" name="url" placeholder="Enter website URL">
+<button type="submit" onclick="startScan()">Scan URL</button>
+</form>
+
+</div>
+
+<div class="box">
+
+<h2>Scan QR Code</h2>
+
+<form method="POST" action="/scan_qr" enctype="multipart/form-data">
+<input type="file" name="qrfile" accept="image/*">
+<button type="submit" onclick="startScan()">Scan QR</button>
+</form>
+
+</div>
+
+</div>
+<!-- Live Camera QR Scanner Button -->
+<div style="margin-top:20px;">
+<a href="/live_qr">
+<button>Live Camera QR Scan</button>
+</a>
+</div>
+
+{% if risk is not none %}
+
+<div class="result" id="resultBox">
+
+<h2 id="resultMessage">{{ message }}</h2>
+
+<h3>
+Risk Score :
+<h3>
+Domain Age :
+<span>{{ age }}</span>
+<span id="riskValue">{{ risk }}</span>%
+</h3>
+
+<div class="risk-meter">
+<div id="riskBar"></div>
+</div>
+
+</div>
+<canvas id="securityChart" width="400"></canvas>
+
+<!-- store values safely for JS -->
+<div id="dataHolder"
+     data-risk="{{ risk }}"
+     data-message="{{ message }}"
+     data-color="{{ color }}">
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
